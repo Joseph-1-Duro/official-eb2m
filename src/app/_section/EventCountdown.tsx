@@ -11,7 +11,7 @@ export default function EventCountdown() {
 
   if (!event) {
     return (
-      <section className="countdown" aria-labelledby="countdown-title">
+      <section id="countdown" className="countdown" aria-labelledby="countdown-title">
         <div className="countdown__inner">
           <div className="countdown__intro">
             <p className="countdown__eyebrow">Upcoming events</p>

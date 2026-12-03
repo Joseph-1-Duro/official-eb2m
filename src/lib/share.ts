@@ -68,12 +68,15 @@ export async function shareCountdown({ title, text }: SharePayload): Promise<Sha
   }
 }
 
+/** Page link that jumps straight to the countdown section. */
 export function getShareUrl(): string {
   if (typeof window === "undefined") {
     return "";
   }
 
-  return window.location.href;
+  const url = new URL(window.location.href);
+  url.hash = "countdown";
+  return url.toString();
 }
 
 type ShareMessageInput = {

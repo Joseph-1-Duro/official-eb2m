@@ -24,7 +24,7 @@ export default function Countdown({ event }: CountdownProps) {
   const label = formatCountdownLabel(countdown, event.occasion);
 
   return (
-    <section className="countdown" aria-labelledby="countdown-title">
+    <section id="countdown" className="countdown" aria-labelledby="countdown-title">
       <div className="countdown__inner">
         <header className="countdown__header">
           <p className="countdown__eyebrow">Counting down to</p>

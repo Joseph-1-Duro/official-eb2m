@@ -7,6 +7,8 @@
 .countdown {
   background: $color-surface;
   padding-block: $space-7;
+  // Keep the section heading clear of the fixed header when linked to.
+  scroll-margin-top: $header-height;
 
   @include respond-to('md') {
     padding-block: $space-8;
