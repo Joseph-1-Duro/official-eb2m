@@ -1,0 +1,164 @@
+// Components — Countdown (BEM: countdown)
+// Live countdown to the next event: event meta, four unit cards, share button.
+// Replaces the former Upcoming Events section.
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.countdown {
+  background: $color-surface;
+  padding-block: $space-7;
+
+  @include respond-to('md') {
+    padding-block: $space-8;
+  }
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-6;
+    max-width: 60rem;
+    text-align: center;
+  }
+
+  &__header,
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__eyebrow {
+    @include text-eyebrow;
+  }
+
+  &__occasion {
+    @include text-heading(2);
+    margin: 0;
+    color: $color-on-surface-strong;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-1 $space-5;
+    font-size: $font-size-sm;
+    color: $color-on-surface-muted;
+  }
+
+  &__meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+  }
+
+  &__meta-icon {
+    flex: none;
+    color: $color-gold;
+  }
+
+  // 2x2 on phones, a single row from the small breakpoint up.
+  &__units {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-2;
+    width: 100%;
+
+    @include respond-to('sm') {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: $space-3;
+    }
+  }
+
+  &__unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-4 $space-2;
+    border: 1px solid $color-on-surface-border;
+    border-radius: $radius-sm;
+    background: $color-paper;
+
+    @include respond-to('md') {
+      padding-block: $space-5;
+    }
+  }
+
+  &__number {
+    display: block;
+    font-family: var(--font-zilla);
+    font-size: clamp(3rem, 1.5rem + 7vw, 7rem);
+    font-weight: $font-weight-extrabold;
+    line-height: $leading-tight;
+    letter-spacing: $tracking-tight;
+    font-variant-numeric: tabular-nums;
+    color: $color-on-surface-strong;
+  }
+
+  &__label {
+    font-family: var(--font-jakarta);
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $tracking-widest;
+    text-transform: uppercase;
+    color: $color-on-surface-muted;
+  }
+
+  &__sr-only {
+    @include visually-hidden;
+  }
+
+  // ----- Empty state: the default until an event is announced -----
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-3;
+    width: 100%;
+    padding: $space-5;
+    border: 1px solid $color-on-surface-border;
+    border-left: 2px solid $color-gold;
+    border-radius: $radius-sm;
+    background: $color-paper;
+  }
+
+  &__empty-note {
+    font-size: $font-size-sm;
+    line-height: $leading-normal;
+    color: $color-on-surface;
+  }
+
+  &__empty-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-2 $space-5;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    color: $color-brand;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    line-height: 1;
+    text-decoration: none;
+    transition: color $transition-fast, gap $transition-fast;
+
+    @include hover {
+      color: $color-brand-dark;
+      gap: $space-2;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-brand;
+      outline-offset: 2px;
+      border-radius: $radius-sm;
+    }
+  }
+}

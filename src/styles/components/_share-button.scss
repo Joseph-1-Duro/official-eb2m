@@ -1,0 +1,59 @@
+// Components — Share button (BEM: share)
+// Pill button below the countdown; status text is announced, not shown.
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+$share-shadow: 0 10px 28px -12px rgba($color-brand, 0.55);
+$share-shadow-hover: 0 14px 32px -12px rgba($color-brand, 0.55);
+
+.share {
+  display: flex;
+  justify-content: center;
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-1;
+    padding: $space-3 $space-5;
+    border: 0;
+    border-radius: $radius-full;
+    background: $color-brand;
+    color: $color-surface;
+    font-family: var(--font-jakarta);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    cursor: pointer;
+    box-shadow: $share-shadow;
+    transition:
+      transform $transition-fast,
+      background $transition-fast,
+      box-shadow $transition-fast;
+
+    @include interactive {
+      background: $color-brand-dark;
+      transform: translateY(-1px);
+      box-shadow: $share-shadow-hover;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-gold;
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.75;
+      transform: none;
+    }
+  }
+
+  &__icon {
+    width: $font-size-lg;
+    height: $font-size-lg;
+  }
+
+  &__status {
+    @include visually-hidden;
+  }
+}

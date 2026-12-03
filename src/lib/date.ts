@@ -44,3 +44,15 @@ export function parseIsoDate(iso: string): DateParts {
     year,
   };
 }
+
+type EventDateFields = {
+  date: string;
+  time?: string;
+};
+
+/** Event frontmatter as a local wall-clock date-time. No offset is appended,
+ *  so the time means the same clock reading in every viewer's zone — the same
+ *  behaviour as the reference countdown. Events without a time start at 00:00. */
+export function getEventStartsAt(event: EventDateFields): string {
+  return `${event.date}T${event.time ?? "00:00"}:00`;
+}
