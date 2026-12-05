@@ -25,7 +25,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Instructions
 
 1. Don't install any packages without permission, state why you need it
-2. Don't run git commands
+2. Don't run git commands, without my permission
 3. Stick to my command don't do anything not asked of
 4. Drop suggestion
 5. Make sure we are working on a single implementation at a go, add others proposed to the TODO.md
