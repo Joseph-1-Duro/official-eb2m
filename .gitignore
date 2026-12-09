@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# generated sass output
+src/styles/output.css*
+
 # md (delete later)
 NOTES.md
 TODO.md
