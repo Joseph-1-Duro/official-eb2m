@@ -130,16 +130,7 @@
 
   &__body {
     max-width: $measure-base;
-    @include text-body-long;
-    color: $color-paragraphs;
-
-    p {
-      margin-bottom: $space-4;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      margin-block-end: $space-5;
-    }
+    @include prose;
   }
 
   &__resources {

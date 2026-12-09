@@ -54,53 +54,7 @@
   }
 
   &__body {
-    .article__h2 {
-      @include text-heading(2);
-      max-width: $measure-base;
-      color: $color-header;
-      margin-top: $space-6;
-      margin-bottom: $space-3;
-    }
-
-    .article__h3 {
-      @include text-heading(3);
-      max-width: $measure-base;
-      color: $color-header;
-      margin-top: $space-5;
-      margin-bottom: $space-3;
-    }
-
-    .article__p {
-      @include text-body-long;
-      color: $color-paragraphs;
-      margin-bottom: $space-4;
-    }
-
-    .article__quote {
-      max-width: $measure-base;
-      border-left: 3px solid $color-gold;
-      padding-left: $space-4;
-      margin-block: $space-5;
-      font-style: italic;
-      color: $color-muted;
-    }
-
-    a {
-      color: $color-link-on-brand;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-
-      @include interactive {
-        color: $color-link-on-brand-hover;
-      }
-    }
-
-    hr {
-      max-width: $measure-base;
-      border: none;
-      border-top: 1px solid $color-border-light;
-      margin-block: $space-6;
-    }
+    @include prose;
   }
 
   // Spans the full article container width (the body no longer constrains
