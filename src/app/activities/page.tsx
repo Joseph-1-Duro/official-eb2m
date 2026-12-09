@@ -22,13 +22,13 @@ export default function Activities() {
 
   return (
     <>
-      <div className="article">
+      <div className="article activities-index">
         <div className="article__header">
           <h1 className="article__title">Activities</h1>
           <p className="article__p">Scholarships, grants, mentorship and community initiatives on Lagos Island.</p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(20rem, 1fr))", gap: "1.5rem" }}>
+        <div className="activities-index__grid">
           {activities.map((activity) => (
             <ActivityCard key={activity.slug} activity={activity} />
           ))}

@@ -108,3 +108,12 @@
     }
   }
 }
+
+// Activities index page — responsive card grid inside the article shell
+.activities-index {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: $space-4;
+  }
+}
