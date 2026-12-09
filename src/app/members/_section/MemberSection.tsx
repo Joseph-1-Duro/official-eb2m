@@ -9,7 +9,7 @@ export default function MemberSection() {
   return (
     <section id="members" className="member-grid">
       <div className="member-grid__inner">
-        <h2 className="member-grid__title">Meet the faces of EB2M</h2>
+        <h1 className="member-grid__title">Meet the faces of EB2M</h1>
 
         <MemberGridReveal members={members} />
       </div>

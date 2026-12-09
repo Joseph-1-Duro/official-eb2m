@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import JoinCriteria from "./_section/JoinCriteria";
 
 export const metadata: Metadata = {
-  title: "Join",
+  title: "Application",
   description:
     "Membership of Eko Boys To Men is open to men with a verifiable Lagos Island connection. Read the criteria for membership, from the N20,000 registration form to the interview and admission process.",
   openGraph: {
-    title: "Join — Eko Boys To Men",
+    title: "Application — Eko Boys To Men",
     description:
       "Read the criteria for membership of Eko Boys To Men Association, from registration to admission and presentation at the General Meeting.",
-    url: "/join",
+    url: "/application",
     type: "website",
   },
-  alternates: { canonical: "/join" },
+  alternates: { canonical: "/application" },
 };
 
-export default function Join() {
+export default function Application() {
   return (
     <>
       <JoinCriteria />

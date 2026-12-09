@@ -1,8 +1,8 @@
-// Components — Members About (BEM: members-about)
+// Components — About Intro (BEM: about-intro)
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-.members-about {
+.about-intro {
   background: $color-bg;
   padding-block: $space-7;
   border-top: 1px solid $color-border-light;

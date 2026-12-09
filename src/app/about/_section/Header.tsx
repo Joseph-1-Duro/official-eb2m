@@ -9,7 +9,7 @@ export default function Header() {
 
   useGSAP(
     () => {
-      const lines = gsap.utils.toArray<HTMLElement>(".members-header__line, .members-header__accent", containerRef.current);
+      const lines = gsap.utils.toArray<HTMLElement>(".about-header__line, .about-header__accent", containerRef.current);
 
       if (!lines.length) return;
 
@@ -33,13 +33,13 @@ export default function Header() {
   );
 
   return (
-    <section ref={containerRef} className="members-header">
-      <div className="members-header__inner">
-        <h1 className="members-header__title">
-          <span className="members-header__line">Turning shared history</span>
-          <span className="members-header__line">into scholarships, mentorship,</span>
-          <span className="members-header__line">and opportunity</span>
-          <span className="members-header__accent">for students of Lagos Island.</span>
+    <section ref={containerRef} className="about-header">
+      <div className="about-header__inner">
+        <h1 className="about-header__title">
+          <span className="about-header__line">Turning shared history</span>
+          <span className="about-header__line">into scholarships, mentorship,</span>
+          <span className="about-header__line">and opportunity</span>
+          <span className="about-header__accent">for students of Lagos Island.</span>
         </h1>
       </div>
     </section>

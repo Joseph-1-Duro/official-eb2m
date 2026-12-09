@@ -13,8 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     { url: SITE_URL, lastModified, changeFrequency: "monthly" as const, priority: 1 as const },
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly" as const, priority: 0.8 as const },
     { url: `${SITE_URL}/members`, changeFrequency: "monthly" as const, priority: 0.8 as const },
     { url: `${SITE_URL}/activities`, lastModified, changeFrequency: "monthly" as const, priority: 0.7 as const },
+    { url: `${SITE_URL}/application`, changeFrequency: "monthly" as const, priority: 0.7 as const },
     { url: `${SITE_URL}/contact`, changeFrequency: "monthly" as const, priority: 0.7 as const },
   ];
 

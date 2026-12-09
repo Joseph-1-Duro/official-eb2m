@@ -5,18 +5,34 @@ import { type Dispatch, type SetStateAction, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import NavDropdown from "./NavDropdown";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/activities", label: "Activities" },
+  { href: "/about", label: "About" },
+];
+
+const membershipLinks = [
   { href: "/members", label: "Members" },
-  { href: "/join", label: "Join Us" },
+  { href: "/application", label: "Application" },
 ];
 
 type NavbarProps = {
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
 };
+
+/**
+ * Remove the inline mobile styles GSAP leaves behind so the CSS desktop nav
+ * (`display: flex`) can take over again. Without this, closing the mobile menu
+ * keeps `display: none` inline and the links stay hidden after resizing up.
+ */
+function resetDesktopNav(container: HTMLElement | null, nav: HTMLElement | null) {
+  if (!nav) return;
+  const items = container ? gsap.utils.toArray<HTMLElement>(".navbar__item", container) : [];
+  gsap.set([nav, ...items], { clearProps: "all" });
+}
 
 export default function Navbar({ open, setOpen }: NavbarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -26,10 +42,16 @@ export default function Navbar({ open, setOpen }: NavbarProps) {
   useEffect(() => {
     const mql = window.matchMedia("(min-width: 48em)");
     const onChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setOpen(false);
+      if (e.matches) {
+        setOpen(false);
+        resetDesktopNav(containerRef.current, navRef.current);
+      }
     };
     const onResize = () => {
-      if (window.innerWidth >= 768) setOpen(false);
+      if (window.innerWidth >= 768) {
+        setOpen(false);
+        resetDesktopNav(containerRef.current, navRef.current);
+      }
     };
     mql.addEventListener("change", onChange);
     window.addEventListener("resize", onResize);
@@ -69,7 +91,7 @@ export default function Navbar({ open, setOpen }: NavbarProps) {
 
       // desktop nav never collapses — clear any inline mobile styles
       if (!isMobile) {
-        gsap.set(nav, { clearProps: "all" });
+        resetDesktopNav(containerRef.current, nav);
         return;
       }
 
@@ -131,6 +153,8 @@ export default function Navbar({ open, setOpen }: NavbarProps) {
               </Link>
             </li>
           ))}
+          {/* Remounting on mobile-menu toggle resets the dropdown so it never reopens expanded. */}
+          <NavDropdown key={open ? "menu-open" : "menu-closed"} label="Membership" links={membershipLinks} onNavigate={() => setOpen(false)} />
           <li className="navbar__item navbar__item--cta">
             <Link href="/contact" className="navbar__link navbar__link--cta" onClick={() => setOpen(false)}>
               Contact Us

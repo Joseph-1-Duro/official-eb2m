@@ -20,11 +20,15 @@ export default function Footer() {
           </li>
           <li className="footer__nav-item">
             <ArrowUpRight aria-hidden="true" className="footer__arrow" size={20} />
+            <Link href="/about" className="footer__link">About</Link>
+          </li>
+          <li className="footer__nav-item">
+            <ArrowUpRight aria-hidden="true" className="footer__arrow" size={20} />
             <Link href="/members" className="footer__link">Members</Link>
           </li>
           <li className="footer__nav-item">
             <ArrowUpRight aria-hidden="true" className="footer__arrow" size={20} />
-            <Link href="/join" className="footer__link">Join Us</Link>
+            <Link href="/application" className="footer__link">Application</Link>
           </li>
           <li className="footer__nav-item">
             <ArrowUpRight aria-hidden="true" className="footer__arrow" size={20} />

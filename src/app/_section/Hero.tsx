@@ -59,11 +59,11 @@ export default function Hero() {
             and educational grants.
           </p>
           <div className="hero__actions">
-            <Link href="/members" className="hero__cta">
+            <Link href="/about" className="hero__cta">
               Discover Our Platform
               <ArrowUpRight aria-hidden size={16} />
             </Link>
-            <Link href="/join" className="hero__cta hero__cta--secondary">
+            <Link href="/application" className="hero__cta hero__cta--secondary">
               Become a Member
               <ArrowUpRight aria-hidden size={16} />
             </Link>

@@ -1,8 +1,8 @@
-// Components — Members Header (BEM: members-header)
+// Components — About Header (BEM: about-header)
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-.members-header {
+.about-header {
   background: $color-header-deep;
   color: $color-surface;
   text-align: center;
@@ -49,8 +49,8 @@
 // Pre-animation state — hidden from first paint via the CSS-only
 // `gsap-guard` mixin (see abstracts/_mixins); GSAP reveals via autoAlpha.
 @include gsap-guard {
-  .members-header__line,
-  .members-header__accent {
+  .about-header__line,
+  .about-header__accent {
     opacity: 0;
     visibility: hidden;
   }
