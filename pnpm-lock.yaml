@@ -113,8 +113,8 @@ importers:
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.0)(react@19.3.1)
       '@hookform/resolvers':
-        specifier: ^7.0.10
-        version: 7.0.10(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.5)
+        specifier: ^7.0.22
+        version: 7.0.22(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.5)
       '@number-flow/react':
         specifier: ^0.6.2
         version: 0.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -309,8 +309,8 @@ packages:
       gsap: ^3.12.5
       react: '>=17'
 
-  '@hookform/resolvers@7.0.10':
-    resolution: {integrity: sha512-3SXIeYbLXTCSdYak7+YOxt7iu74fEkGH2IiDv+eJsFESghUzl07ntvGRV9AdFh+BGDPXfUaJYp7gnIVlYY9uag==}
+  '@hookform/resolvers@7.0.22':
+    resolution: {integrity: sha512-Wmto+c1F6cpP1NUfGImUqFczpZDvUgpoE7HHXTNDfWVLheLFcoEiXfqC3OQ5YCXyYrBY9I1Sv/N/RXNNTfjCHg==}
     peerDependencies:
       '@standard-schema/spec': ^1.0.0
       '@vinejs/vine': ^2.0.0 || ^3.0.0 || ^4.0.0
@@ -2901,7 +2901,7 @@ snapshots:
       gsap: 3.15.0
       react: 19.3.1
 
-  '@hookform/resolvers@7.0.10(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.5)':
+  '@hookform/resolvers@7.0.22(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.5)':
     dependencies:
       '@standard-schema/utils': 0.3.0
       react-hook-form: 7.92.0(@types/react@19.3.3)(react@19.3.1)
