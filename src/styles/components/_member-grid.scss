@@ -16,6 +16,18 @@
     margin-bottom: $space-6;
   }
 
+  &__sections {
+    display: flex;
+    flex-direction: column;
+    gap: $space-7;
+  }
+
+  &__section-title {
+    @include text-heading(2);
+    color: $color-on-surface-strong;
+    margin-bottom: $space-5;
+  }
+
   &__list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
@@ -68,18 +80,6 @@
 
   &__position {
     font-size: $font-size-sm;
-    color: $color-on-surface-muted;
-  }
-
-  &__set {
-    display: inline-flex;
-    margin-top: $space-2;
-    padding: $space-1 $space-3;
-    border: 1px solid $color-on-surface-border;
-    border-radius: $radius-full;
-    font-size: $font-size-xs;
-    font-weight: $font-weight-semibold;
-    letter-spacing: $tracking-wide;
     color: $color-on-surface-muted;
   }
 }

@@ -17,12 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const member = getMemberBySlug(slug);
   if (!member) return {};
+  const description = member.excerpt ?? member.role ?? member.position ?? "";
   return {
     title: member.name,
-    description: member.excerpt ?? member.role,
+    description,
     openGraph: {
       title: member.name,
-      description: member.excerpt ?? member.role,
+      description,
       url: `${SITE_URL}/members/${slug}`,
       type: "profile",
       images: member.avatar ? [{ url: member.avatar }] : undefined,
@@ -37,6 +38,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
   if (!member) notFound();
 
   const hasLinkedin = Boolean(member.linkedin);
+  const memberLabel = member.position ?? member.role;
 
   return (
     <div className="member-bio">
@@ -56,10 +58,9 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
           </div>
 
           <div className="member-bio__header">
-            <span className="member-bio__eyebrow">{member.role}</span>
+            {memberLabel ? <span className="member-bio__eyebrow">{memberLabel}</span> : null}
             <h1 className="member-bio__name">{member.name}</h1>
             <div className="member-bio__meta">
-              {member.set ? <span className="member-bio__set">Set {member.set}</span> : null}
               {hasLinkedin ? (
                 <a href={member.linkedin!} target="_blank" rel="noopener noreferrer" className="member-bio__linkedin" aria-label={`${member.name} LinkedIn`}>
                   LinkedIn

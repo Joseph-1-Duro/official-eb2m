@@ -94,18 +94,6 @@
     gap: $space-3;
   }
 
-  &__set {
-    display: inline-flex;
-    align-items: center;
-    padding: $space-1 $space-3;
-    border: 1px solid $color-border;
-    border-radius: $radius-full;
-    font-size: $font-size-xs;
-    font-weight: $font-weight-semibold;
-    letter-spacing: $tracking-wide;
-    color: $color-muted;
-  }
-
   &__linkedin {
     display: inline-flex;
     align-items: center;

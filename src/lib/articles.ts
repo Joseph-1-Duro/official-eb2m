@@ -4,7 +4,7 @@ import { cache } from "react";
 import matter from "gray-matter";
 import { activitySchema, type Activity } from "@/schemas/activity.schema";
 import { eventSchema, type Event } from "@/schemas/event.schema";
-import { memberPositionRank, memberSchema, type Member } from "@/schemas/member.schema";
+import { memberPositionRank, memberSchema, type Member, type MemberGroup } from "@/schemas/member.schema";
 import { toLocalIsoDate } from "@/lib/date";
 
 const activitiesDir = path.join(process.cwd(), "src/content/activities");
@@ -77,6 +77,10 @@ export const getAllMembers = cache(
     });
   },
 );
+
+export function filterMembersByGroup(members: Member[], group: MemberGroup): Member[] {
+  return members.filter((member) => member.groups.includes(group));
+}
 
 export function getMemberBySlug(slug: string): Member | null {
   const filePath = resolveMdxPath(membersDir, slug);
