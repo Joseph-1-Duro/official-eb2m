@@ -53,7 +53,7 @@ export default function Hero() {
           <h1>
             Eko Boys <br /> To Men Association
           </h1>
-          <h4 className="motto">Together 4 ever</h4>
+          <h2 className="motto">Together 4 ever</h2>
           <p>
             We are an association of distinguished individuals committed to mobilizing resources to support essential needs for Lagos Island residents, particularly students, through sustained funding
             and educational grants.

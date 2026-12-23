@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "./_section/Header";
 import Intro from "./_section/Intro";
+import History from "./_section/History";
 
 export const metadata: Metadata = {
   title: "About",
@@ -21,6 +22,7 @@ export default function About() {
     <>
       <Header />
       <Intro />
+      <History />
     </>
   );
 }

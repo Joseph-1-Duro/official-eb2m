@@ -74,10 +74,14 @@
   .motto {
     color: $color-gold;
     font-family: var(--font-zilla);
-    font-size: $font-size-lg;
+    font-size: $font-size-xl;
     font-style: italic;
     font-weight: 600;
     margin-bottom: $space-5;
+
+    @include respond-to('md') {
+      font-size: $font-size-2xl;
+    }
   }
 
   &__actions {

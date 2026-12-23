@@ -82,15 +82,8 @@ const HighlightSection = () => {
   );
 
   return (
-    <section ref={containerRef} className="highlights" aria-labelledby="highlights-title">
+    <section ref={containerRef} className="highlights" aria-label="Our vision and mission">
       <div className="highlights__inner">
-        <div className="highlights__intro" data-reveal>
-          <p className="highlights__eyebrow">Who we are</p>
-          <h2 id="highlights-title" className="highlights__title">
-            Our Brief History
-          </h2>
-        </div>
-
         <div className="highlights__grid">
           <article className="highlights__card highlights__card--vision" data-reveal>
             <h3 className="highlights__card-title">Our Vision</h3>

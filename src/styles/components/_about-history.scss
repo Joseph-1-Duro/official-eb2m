@@ -1,0 +1,117 @@
+// Components — About History (BEM: about-history)
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+$about-history-date-width: 12rem;
+$about-history-gap: $space-6;
+
+.about-history {
+  background: $color-paper-light;
+  padding-block: $space-7;
+  border-top: 1px solid $color-on-surface-border;
+
+  @include respond-to('md') {
+    padding-block: $space-8;
+  }
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    @include respond-to('lg') {
+      flex-direction: row;
+      gap: $space-8;
+      align-items: flex-start;
+    }
+  }
+
+  &__title {
+    @include text-heading(2);
+    color: $color-brand-dark;
+
+    @include respond-to('lg') {
+      flex: 0 0 32%;
+    }
+  }
+
+  &__deck {
+    flex: 1;
+    font-family: var(--font-zilla);
+    font-size: $font-size-xl;
+    line-height: $leading-snug;
+    color: $color-on-surface-strong;
+    max-width: $measure-narrow;
+    text-wrap: balance;
+
+    @include respond-to('md') {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__byline {
+    @include text-eyebrow;
+    color: $color-brand;
+  }
+
+  &__chapters {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+
+  &__chapter {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    padding-top: $space-5;
+    border-top: 1px solid $color-on-surface-border;
+
+    @include respond-to('lg') {
+      display: grid;
+      grid-template-columns: $about-history-date-width minmax(0, 1fr);
+      gap: $about-history-gap;
+    }
+  }
+
+  &__date {
+    @include text-heading(4);
+    color: $color-brand;
+  }
+
+  &__chapter-body {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__paragraph {
+    @include text-body-long;
+    color: $color-on-surface;
+  }
+
+  &__signoff {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding-top: $space-5;
+    border-top: 1px solid $color-on-surface-border;
+    font-family: var(--font-zilla);
+    color: $color-brand-dark;
+
+    @include respond-to('lg') {
+      margin-left: $about-history-date-width + $about-history-gap;
+    }
+  }
+
+  &__motto {
+    color: $color-brand;
+  }
+}
