@@ -21,7 +21,7 @@
     "react-dom": "19.3.1",
     "react-hook-form": "^7.94.0",
     "remark-gfm": "^4.0.1",
-    "yet-another-react-lightbox": "^3.33.2",
+    "yet-another-react-lightbox": "^3.33.3",
     "zod": "^4.6.5"
   },
   "devDependencies": {
